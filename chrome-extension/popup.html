@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lumeow 互动与动态提醒</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="logo" class="logo" />
+        <div>
+          <h1>lumeow 互动与动态提醒</h1>
+          <p id="statusText" class="status-sub">正在读取状态...</p>
+        </div>
+      </div>
+      <span id="statusDot" class="dot dot-wait" title="运行状态"></span>
+    </header>
+
+    <section class="actions">
+      <button id="btnCheck" class="btn btn-primary">立即检查</button>
+      <button id="btnTest" class="btn btn-ghost">测试弹窗与邮件</button>
+      <button id="btnOpen" class="btn btn-ghost">通知中心</button>
+    </section>
+
+    <div id="feedback" class="feedback hidden"></div>
+
+    <section class="card">
+      <div class="row">
+        <span>启用定时检查</span>
+        <label class="switch">
+          <input type="checkbox" id="optEnabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>监控「互动」板块（回复/评论）</span>
+        <label class="switch">
+          <input type="checkbox" id="optInteraction" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>监控「动态」— 关注作者发新卡</span>
+        <label class="switch">
+          <input type="checkbox" id="optNewCard" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>监控「动态」— 收藏的卡有更新</span>
+        <label class="switch">
+          <input type="checkbox" id="optFavUpdate" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <span>检查间隔</span>
+        <select id="optInterval" class="select">
+          <option value="5">每 5 分钟</option>
+          <option value="10">每 10 分钟</option>
+          <option value="15">每 15 分钟（推荐）</option>
+          <option value="30">每 30 分钟</option>
+          <option value="60">每 60 分钟</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <span class="section-title">邮件提醒（Google Apps Script）</span>
+        <label class="switch">
+          <input type="checkbox" id="optEmailEnabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <input
+        type="url"
+        id="optEmailUrl"
+        class="input"
+        placeholder="粘贴 Apps Script 链接（https://script.google.com/macros/s/.../exec）"
+      />
+      <input
+        type="password"
+        id="optEmailSecret"
+        class="input"
+        placeholder="填入你在 Apps Script 里设置的 SECRET 暗号"
+      />
+    </section>
+
+    <details class="card push-card">
+      <summary>其他推送：Discord / iOS Bark（可选）</summary>
+      <div class="push-body">
+        <div class="row">
+          <span>推送方式</span>
+          <select id="optWebhookType" class="select">
+            <option value="none">不启用</option>
+            <option value="discord">Discord Webhook</option>
+            <option value="bark">iOS Bark 推送</option>
+          </select>
+        </div>
+        <div id="webhookUrlRow" class="url-row hidden">
+          <input
+            type="url"
+            id="optWebhookUrl"
+            class="input"
+            placeholder="粘贴 Webhook 地址（自动保存）"
+          />
+        </div>
+      </div>
+    </details>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <span>最近互动与动态预览</span>
+        <span id="lastCheckLabel" class="muted"></span>
+      </div>
+      <div id="noticeList" class="notice-list">
+        <p class="empty">打开或刷新一次 lumeow 网页后，这里会自动同步「互动」与「动态」最新消息。</p>
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
