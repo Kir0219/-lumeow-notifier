@@ -1,0 +1,42 @@
+name: lumeow 互动与动态监控
+
+on:
+  schedule:
+    # 每 15 分钟巡检一次（GitHub Actions 免费队列偶尔会有数分钟波动）
+    - cron: "*/15 * * * *"
+  # 支持在 Actions 页面手动点 Run workflow 立即测试
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 运行 lumeow 监控脚本
+        env:
+          LUMAO_AUTH: ${{ secrets.LUMAO_AUTH }}
+          EMAIL_BRIDGE_URL: ${{ secrets.EMAIL_BRIDGE_URL }}
+          EMAIL_SECRET: ${{ secrets.EMAIL_SECRET }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+        run: python3 cloud-actions/monitor.py
+
+      - name: 保存已读状态
+        run: |
+          if [ -n "$(git status --porcelain seen_uids.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add seen_uids.json
+            git commit -m "chore: update seen notices"
+            git push
+          fi
